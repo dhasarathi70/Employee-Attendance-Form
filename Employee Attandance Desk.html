@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attendance Desk — HR Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#12233F;
+    --navy-deep:#0B1830;
+    --slate:#5A6B85;
+    --paper:#F3F6FA;
+    --card:#FFFFFF;
+    --line:#DFE6EF;
+    --teal:#0E8C89;
+    --teal-dark:#0A6E6C;
+    --amber:#C98A1B;
+    --amber-bg:#FCF3DF;
+    --green:#1E8E5A;
+    --green-bg:#E4F5EC;
+    --blue:#2461C2;
+    --blue-bg:#E7EFFC;
+    --red:#C4433B;
+    --red-bg:#FBEAE9;
+    --radius:10px;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    font-family:'Inter',sans-serif;
+    color:var(--navy);
+    min-height:100vh;
+  }
+
+  /* ---------- Header ---------- */
+  header.company-header{
+    background:linear-gradient(135deg,var(--navy-deep),var(--navy) 70%);
+    color:#fff;
+    padding:28px 40px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    box-shadow:0 4px 18px rgba(11,24,48,0.18);
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .brand-mark{
+    width:44px;height:44px;
+    border-radius:9px;
+    background:var(--teal);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'JetBrains Mono',monospace;
+    font-weight:600;
+    font-size:15px;
+    letter-spacing:-0.5px;
+    flex-shrink:0;
+  }
+  .brand-text h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:20px;
+    margin:0;
+    letter-spacing:0.2px;
+  }
+  .brand-text p{
+    margin:2px 0 0;
+    font-size:12.5px;
+    color:#AFC2DE;
+    font-family:'JetBrains Mono',monospace;
+    letter-spacing:0.4px;
+  }
+  .header-meta{
+    text-align:right;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:#AFC2DE;
+    line-height:1.6;
+  }
+  .header-meta span{ color:#fff; }
+
+  /* ---------- Layout ---------- */
+  main{
+    max-width:1180px;
+    margin:0 auto;
+    padding:36px 24px 60px;
+  }
+  .section-label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--teal-dark);
+    font-weight:600;
+    margin:0 0 6px;
+  }
+  .section-title{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:22px;
+    margin:0 0 22px;
+    color:var(--navy-deep);
+  }
+
+  /* ---------- Form Card ---------- */
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:0 1px 3px rgba(18,35,63,0.05);
+  }
+  .form-card{ padding:28px 30px 30px; margin-bottom:48px; }
+
+  form#attendance-form{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px 22px;
+  }
+  .field{ display:flex; flex-direction:column; gap:7px; }
+  .field.full{ grid-column:1 / -1; }
+  .field label{
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--slate);
+    letter-spacing:0.2px;
+  }
+  .field label .req{ color:var(--red); margin-left:2px; }
+  .field input, .field select{
+    font-family:'Inter',sans-serif;
+    font-size:14.5px;
+    padding:10px 12px;
+    border:1.5px solid var(--line);
+    border-radius:7px;
+    background:#FBFCFE;
+    color:var(--navy);
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .field input:focus, .field select:focus{
+    outline:none;
+    border-color:var(--teal);
+    background:#fff;
+  }
+  .field input.invalid, .field select.invalid{
+    border-color:var(--red);
+    background:var(--red-bg);
+  }
+  .field-error{
+    font-size:11.5px;
+    color:var(--red);
+    min-height:14px;
+    font-family:'JetBrains Mono',monospace;
+  }
+
+  .form-actions{
+    grid-column:1 / -1;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-top:6px;
+    padding-top:18px;
+    border-top:1px dashed var(--line);
+  }
+  button#submit-btn{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:14.5px;
+    color:#fff;
+    background:var(--teal);
+    border:none;
+    padding:12px 26px;
+    border-radius:7px;
+    cursor:pointer;
+    transition:background .15s ease, transform .1s ease;
+  }
+  button#submit-btn:hover{ background:var(--teal-dark); }
+  button#submit-btn:active{ transform:translateY(1px); }
+  .form-note{
+    font-size:12.5px;
+    color:var(--slate);
+    font-family:'JetBrains Mono',monospace;
+  }
+
+  /* ---------- Table Card ---------- */
+  .table-card{ padding:0; overflow:hidden; }
+  .table-toolbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:20px 24px;
+    border-bottom:1px solid var(--line);
+  }
+  .table-toolbar .count{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    color:var(--slate);
+    background:var(--paper);
+    padding:5px 12px;
+    border-radius:20px;
+    border:1px solid var(--line);
+  }
+
+  .table-scroll{ overflow-x:auto; }
+  table#report-table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:760px;
+  }
+  table#report-table thead th{
+    text-align:left;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    letter-spacing:0.8px;
+    text-transform:uppercase;
+    color:var(--slate);
+    background:var(--paper);
+    padding:13px 20px;
+    border-bottom:1px solid var(--line);
+    white-space:nowrap;
+  }
+  table#report-table tbody td{
+    padding:15px 20px;
+    font-size:14px;
+    border-bottom:1px solid var(--line);
+    color:var(--navy);
+    vertical-align:middle;
+  }
+  table#report-table tbody tr:last-child td{ border-bottom:none; }
+  table#report-table tbody tr:hover{ background:#FAFCFE; }
+  td.id-cell{ font-family:'JetBrains Mono',monospace; color:var(--slate); }
+  td.pct-cell{ font-family:'JetBrains Mono',monospace; font-weight:600; }
+
+  .bar-wrap{
+    display:flex; align-items:center; gap:10px;
+  }
+  .bar-track{
+    width:90px; height:6px; border-radius:4px;
+    background:var(--line); overflow:hidden; flex-shrink:0;
+  }
+  .bar-fill{ height:100%; border-radius:4px; }
+
+  .badge{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    font-weight:600;
+    letter-spacing:0.3px;
+    padding:5px 11px;
+    border-radius:20px;
+  }
+  .badge::before{
+    content:'';
+    width:6px;height:6px;border-radius:50%;
+    background:currentColor;
+  }
+  .badge.excellent{ background:var(--green-bg); color:var(--green); }
+  .badge.good{ background:var(--blue-bg); color:var(--blue); }
+  .badge.average{ background:var(--amber-bg); color:var(--amber); }
+  .badge.poor{ background:var(--red-bg); color:var(--red); }
+
+  .empty-row td{
+    text-align:center;
+    padding:46px 20px;
+    color:var(--slate);
+    font-size:13.5px;
+  }
+  .empty-row .empty-sub{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    color:#A7B4C6;
+    margin-top:4px;
+  }
+
+  .remove-btn{
+    background:none; border:none; cursor:pointer;
+    color:var(--slate); font-size:16px; line-height:1;
+    padding:4px 8px; border-radius:6px;
+    transition:background .15s ease, color .15s ease;
+  }
+  .remove-btn:hover{ background:var(--red-bg); color:var(--red); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:880px){
+    form#attendance-form{ grid-template-columns:repeat(2,1fr); }
+    header.company-header{ flex-direction:column; align-items:flex-start; gap:14px; padding:22px; }
+    .header-meta{ text-align:left; }
+  }
+  @media (max-width:520px){
+    form#attendance-form{ grid-template-columns:1fr; }
+    main{ padding:24px 14px 40px; }
+    .form-card{ padding:22px 18px 24px; }
+    table#report-table{ min-width:620px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="company-header">
+  <div class="brand">
+    <div class="brand-mark">ADC</div>
+    <div class="brand-text">
+      <h1>AD Company</h1>
+      <p>HR OPERATIONS &nbsp;/&nbsp; ATTENDANCE DESK</p>
+    </div>
+  </div>
+  <div class="header-meta">
+    <div>SIGNED IN AS &nbsp;<span>Tennyson, HR Admin</span></div>
+    <div id="today-date"></div>
+  </div>
+</header>
+
+<main>
+  <section aria-labelledby="form-heading">
+    <p class="section-label">01 — Log Attendance</p>
+    <h2 class="section-title" id="form-heading">Employee Attendance Form</h2>
+
+    <div class="card form-card">
+      <form id="attendance-form" novalidate>
+        <div class="field">
+          <label for="emp-id">Employee ID<span class="req">*</span></label>
+          <input type="text" id="emp-id" placeholder="e.g. 101" autocomplete="off">
+          <div class="field-error" id="err-emp-id"></div>
+        </div>
+
+        <div class="field">
+          <label for="emp-name">Employee Name<span class="req">*</span></label>
+          <input type="text" id="emp-name" placeholder="e.g. ABCD" autocomplete="off">
+          <div class="field-error" id="err-emp-name"></div>
+        </div>
+
+        <div class="field">
+          <label for="department">Department<span class="req">*</span></label>
+          <select id="department">
+            <option value="">Select department</option>
+            <option>Production</option>
+            <option>Quality Control</option>
+            <option>Sales</option>
+            <option>Finance</option>
+            <option>Human Resources</option>
+            <option>IT &amp; Systems</option>
+            <option>Logistics</option>
+          </select>
+          <div class="field-error" id="err-department"></div>
+        </div>
+
+        <div class="field">
+          <label for="working-days">Working Days<span class="req">*</span></label>
+          <input type="number" id="working-days" min="1" placeholder="No of working-days">
+          <div class="field-error" id="err-working-days"></div>
+        </div>
+
+        <div class="field">
+          <label for="present-days">Present Days<span class="req">*</span></label>
+          <input type="number" id="present-days" min="0" placeholder="No of present-days">
+          <div class="field-error" id="err-present-days"></div>
+        </div>
+
+        <div class="field">
+          <label for="leave-days">Leave Days<span class="req">*</span></label>
+          <input type="number" id="leave-days" min="0" placeholder="No of leave-days">
+          <div class="field-error" id="err-leave-days"></div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="submit-btn">Add to attendance report</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section aria-labelledby="table-heading">
+    <p class="section-label">02 — Records</p>
+    <h2 class="section-title" id="table-heading">Attendance Report</h2>
+
+    <div class="card table-card">
+      <div class="table-toolbar">
+        <span>Employee-wise attendance summary</span>
+        <span class="count" id="row-count">0 records</span>
+      </div>
+      <div class="table-scroll">
+        <table id="report-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Department</th>
+              <th>Working Days</th>
+              <th>Present Days</th>
+              <th>Leave Days</th>
+              <th>Attendance %</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="report-body">
+            <tr class="empty-row" id="empty-row">
+              <td colspan="9">
+                No attendance records yet.
+                <div class="empty-sub">Fill the form above to add the first entry.</div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  const form = document.getElementById('attendance-form');
+  const reportBody = document.getElementById('report-body');
+  const emptyRow = document.getElementById('empty-row');
+  const rowCount = document.getElementById('row-count');
+
+  const fields = {
+    id: document.getElementById('emp-id'),
+    name: document.getElementById('emp-name'),
+    dept: document.getElementById('department'),
+    working: document.getElementById('working-days'),
+    present: document.getElementById('present-days'),
+    leave: document.getElementById('leave-days'),
+  };
+  const errors = {
+    id: document.getElementById('err-emp-id'),
+    name: document.getElementById('err-emp-name'),
+    dept: document.getElementById('err-department'),
+    working: document.getElementById('err-working-days'),
+    present: document.getElementById('err-present-days'),
+    leave: document.getElementById('err-leave-days'),
+  };
+
+  document.getElementById('today-date').textContent =
+    new Date().toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' });
+
+  function clearErrors(){
+    Object.values(errors).forEach(e => e.textContent = '');
+    Object.values(fields).forEach(f => f.classList.remove('invalid'));
+  }
+
+  function setError(key, message){
+    errors[key].textContent = message;
+    fields[key].classList.add('invalid');
+  }
+
+  function statusFor(pct){
+    if (pct >= 90) return { label: 'Excellent', cls: 'excellent', color: 'var(--green)' };
+    if (pct >= 75) return { label: 'Good', cls: 'good', color: 'var(--blue)' };
+    if (pct >= 50) return { label: 'Average', cls: 'average', color: 'var(--amber)' };
+    return { label: 'Poor', cls: 'poor', color: 'var(--red)' };
+  }
+
+  function validate(){
+    clearErrors();
+    let ok = true;
+
+    const idVal = fields.id.value.trim();
+    const nameVal = fields.name.value.trim();
+    const deptVal = fields.dept.value;
+    const workingVal = fields.working.value.trim();
+    const presentVal = fields.present.value.trim();
+    const leaveVal = fields.leave.value.trim();
+
+    if (!/^\d+$/.test(idVal)) {
+    setError("id", "Employee ID must contain only numbers");
+}
+  if (!/^[A-Za-z ]+$/.test(nameVal)) {
+    setError("name", "Only alphabets allowed");
+}
+    if (!deptVal) { setError('dept', 'Select a department'); ok = false; }
+
+    if (!workingVal) { setError('working', 'Working days is required'); ok = false; }
+    if (!presentVal) { setError('present', 'Present days is required'); ok = false; }
+    if (!leaveVal) { setError('leave', 'Leave days is required'); ok = false; }
+
+    if (!ok) return null;
+
+    const working = Number(workingVal);
+    const present = Number(presentVal);
+    const leave = Number(leaveVal);
+
+    if (!Number.isFinite(working) || working <= 0) {
+      setError('working', 'Enter a working days count greater than 0'); ok = false;
+    }
+    if (!Number.isFinite(present) || present < 0) {
+      setError('present', 'Present days cannot be negative'); ok = false;
+    }
+    if (!Number.isFinite(leave) || leave < 0) {
+      setError('leave', 'Leave days cannot be negative'); ok = false;
+    }
+    if (!ok) return null;
+
+    if (present > working) {
+      setError('present', 'Present days cannot exceed working days'); ok = false;
+    }
+    if (leave > working) {
+      setError('leave', 'Leave days cannot exceed working days'); ok = false;
+    }
+    if (ok && (present + leave > working)) {
+      setError('leave', 'Present + Leave exceeds working days'); ok = false;
+    }
+
+    if (!ok) return null;
+
+    return { id: idVal, name: nameVal, dept: deptVal, working, present, leave };
+  }
+
+  function addRow(entry){
+    if (!emptyRow.isConnected === false && emptyRow.parentNode) {
+      emptyRow.remove();
+    }
+
+    const pct =
+    entry.working === 0
+        ? 0
+        : Math.round((entry.present / entry.working) * 1000) / 10;
+    const status = statusFor(pct);
+
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="id-cell">${escapeHtml(entry.id)}</td>
+      <td>${escapeHtml(entry.name)}</td>
+      <td>${escapeHtml(entry.dept)}</td>
+      <td>${entry.working}</td>
+      <td>${entry.present}</td>
+      <td>${entry.leave}</td>
+      <td class="pct-cell">${pct}%</td>
+      <td>
+        <div class="bar-wrap">
+          <span class="badge ${status.cls}">${status.label}</span>
+        </div>
+      </td>
+      <td><button class="remove-btn" title="Remove row" aria-label="Remove row">&times;</button></td>
+    `;
+
+    tr.querySelector('.remove-btn').addEventListener('click', () => {
+      tr.remove();
+      updateCount();
+      if (reportBody.children.length === 0) reportBody.appendChild(emptyRow);
+    });
+
+    reportBody.appendChild(tr);
+    updateCount();
+  }
+
+  function escapeHtml(str){
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  function updateCount(){
+    const n = reportBody.querySelectorAll('tr:not(.empty-row)').length;
+    rowCount.textContent = n === 1 ? '1 record' : `${n} records`;
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const entry = validate();
+    if (!entry) return;
+    addRow(entry);
+   clearErrors();
+    form.reset();
+  });
+
+</script>
+</body>
+</html>
